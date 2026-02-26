@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | Lumina Skincare</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="./bootstrap-5.0.2-dist/css/bootstrap.min.css" rel="stylesheet">
+
+      <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <!-- AOS (Animate On Scroll) -->
+    <link href="./aos-2/dist/aos.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="./fontawesome-free-6.4.0-web/css/all.css">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #d4a373;
+            --secondary: #faf7f5;
+            --accent: #8b5e3c;
+            --text: #4a3f35;
+            --light: #f8f5f3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Playfair Display', serif;
+            color: var(--accent);
+        }
+
+        /* Navbar (Same as Home) */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background-color: #f0f0f0;
+            box-shadow: 0 6px 4px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(240, 240, 240, 0.95);
+            backdrop-filter: blur(8px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #6b4c2e;
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-icon {
+            font-size: 1.2rem;
+            color: var(--primary);
+            text-decoration: none;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-count,
+        .wishlist-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+      .nav-icon-user {
+            font-size: 1.7rem;
+            color: var(--primary);
+            padding-bottom: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-icon-user:hover {
+            color: var(--accent);
+            transform: scale(1.1);
+        }
+
+        .user-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+            transition: all 0.3s;
+        }
+
+        .user-avatar:hover {
+            border-color: var(--accent);
+        }
+        .nav-toggle {
+            display: none;
+        }
+
+        .hamburger {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                gap: 1rem;
+                margin-top: 1rem;
+                order: 4;
+            }
+
+            .nav-icons {
+                margin-left: auto;
+            }
+
+            .hamburger {
+                display: flex;
+                order: 3;
+                margin-left: auto;
+                flex-direction: column;
+                gap: 0.3rem;
+                cursor: pointer;
+            }
+
+            .hamburger span {
+                width: 25px;
+                height: 3px;
+                background-color: #333;
+                transition: all 0.3s;
+            }
+
+            .nav-toggle:checked+.hamburger+.nav-links {
+                display: flex;
+            }
+
+            .nav-toggle:checked+.hamburger span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .nav-toggle:checked+.hamburger span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .nav-toggle:checked+.hamburger span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 1rem;
+            }
+
+            .nav-icon-user {
+                font-size: 1.5rem;
+            }
+           
+        }
+
+
+        .shop-hero {
+            background-attachment: fixed;
+            background: linear-gradient(rgba(74, 63, 53, 0.5), rgba(74, 63, 53, 0.5)), url('./img/skincare-product-collection-stockcake.jpg') center/cover no-repeat;
+            height: 60vh;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            color: white;
+        }
+
+        .shop-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(212, 163, 115, 0.4), rgba(139, 94, 60, 0.3));
+        }
+
+        .shop-hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .shop-hero p {
+            font-size: 1.3rem;
+            font-weight: 300;
+        }
+
+
+        .shop-controls {
+            background: white;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 80px;
+            z-index: 900;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1.5px solid var(--primary);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            margin: 0.25rem;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .sort-select {
+            border: 1.5px solid var(--primary);
+            color: var(--primary);
+            border-radius: 25px;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+
+    .product-card {
+    background: white;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    transition: all 0.4s ease;
+    border: none;
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+}
+
+.product-img {
+    position: relative;
+    height: 320px;
+    overflow: hidden;
+    background: #f8f5f3;
+}
+
+.product-img img {
+    transition: transform 0.8s ease;
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+}
+
+.product-card:hover .product-img img {
+    transform: scale(1.08);
+}
+
+.badge-sale {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: #c94f4f;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 50px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.product-info {
+    padding: 1.8rem 1.2rem 1.4rem;
+    text-align: center;
+}
+
+.product-info h5 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+    line-height: 1.3;
+}
+
+.product-info .category {
+    font-size: 0.85rem;
+    color: #999;
+    margin-bottom: 0.8rem;
+    text-transform: capitalize;
+    letter-spacing: 0.5px;
+}
+
+.price {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.old-price {
+    font-size: 1rem;
+    color: #ccc;
+    text-decoration: line-through;
+    margin-left: 8px;
+}
+
+
+.product-card .action-icon {
+    position: absolute;
+    border-radius: 50px;
+    top: 16px;
+    right: 16px;
+    color: var(--primary);
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(10px);
+    width: 33px;
+    height: 33px;
+    font-size: 1.3rem;
+}
+
+.product-card .action-icon:hover {
+    background: var(--primary);
+    color: white !important;
+}
+
+
+.btn-add-to-cart {
+     background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.7rem 2rem;
+    border-radius: 50px;
+    font-weight: 500;
+    transition: all 0.4s;
+    width: 100%;
+    font-size: 0.95rem;
+}
+
+.btn-add-to-cart:hover {
+    background: var(--accent);
+    border: none;
+    color: white;
+    transform: translateY(-2px);
+}
+
+
+@media (max-width: 768px) {
+    .product-img { height: 260px; }
+    .product-info { padding: 1.4rem 1rem; }
+    .price { font-size: 1.35rem; }
+}
+
+
+        .offcanvas-header {
+            background: var(--secondary);
+        }
+
+        .cart-item {
+            border-bottom: 1px solid #eee;
+            padding: 1rem 0;
+        }
+
+        .cart-item img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .quantity-btn {
+            width: 28px;
+            height: 28px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .quantity-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .checkout-summary {
+            background: var(--secondary);
+            padding: 1.5rem;
+            border-radius: 15px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #888;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: #ddd;
+            margin-bottom: 1rem;
+        }
+
+                .footer {
+            background-color: #4a3f35;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .footer a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: var(--primary);
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(212, 163, 115, 0.2);
+            color: white;
+            border-radius: 50%;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .shop-hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .shop-hero p {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="./img/Lunina logo (1).png" alt="" width="50px">
+            <span>Lumina</span>
+        </div>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+        <label for="nav-toggle" class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+        <div class="nav-links">
+            <a class="nav-link" href="Index.html">Home</a>
+            <a class="nav-link" href="blog.html">Blog</a>
+            <a class="nav-link active" href="shop.html">Shop</a>
+            <a class="nav-link" href="about.html">About</a>
+            <a class="nav-link" href="tutorial.html">Tutorials</a>
+            <a class="nav-link" href="contact.html">Contact</a>
+        </div>
+        <div class="nav-icons">
+            <div class="nav-icon" data-bs-toggle="offcanvas" data-bs-target="#wishlistOffcanvas">
+                <i class="fa-regular fa-heart"></i>
+                <span class="wishlist-count">0</span>
+            </div>
+            <div class="nav-icon" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count">0</span>
+            </div>
+           <a href="profile.html" class="nav-icon-user" title="My Account">
+                <i class="bi bi-person-circle"></i>
+                <!-- <img src="./img/user-avatar.jpg" alt="User" class="user-avatar"> -->
+            </a>
+        </div>
+    </nav>
+
+    <!-- Shop Hero -->
+    <section class="shop-hero">
+        <div class="container position-relative text-center">
+            <div data-aos="fade-up" data-aos-duration="1000">
+                <h1>Shop Our Collection</h1>
+                <p>Discover premium natural skincare for every skin type</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Controls -->
+    <section class="shop-controls">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8" data-aos="fade-right">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="cleansers">Cleansers</button>
+                    <button class="filter-btn" data-filter="serums">Serums</button>
+                    <button class="filter-btn" data-filter="moisturizers">Moisturizers</button>
+                    <button class="filter-btn" data-filter="masks">Masks</button>
+                    <button class="filter-btn" data-filter="sets">Gift Sets</button>
+                </div>
+                <div class="col-md-4 text-md-end" data-aos="fade-left">
+                    <select class="sort-select" id="sortSelect">
+                        <option value="featured">Featured</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="name">Name A-Z</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4" id="productsGrid">
+            </div>
+        </div>
+    </section>
+
+    <!-- Offcanvas -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Your Cart (<span id="cartItemCount">0</span>)</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body" id="cartItems">
+            <div class="empty-state">
+                <i class="fa-solid fa-shopping-cart"></i>
+                <p>Your cart is empty</p>
+                <a href="shop.html" class="btn btn-primary-custom btn-sm">Continue Shopping</a>
+            </div>
+        </div>
+        <div class="offcanvas-footer p-3 border-top" id="cartFooter" style="display: none;">
+            <div class="checkout-summary">
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Subtotal</span>
+                    <strong id="cartSubtotal">$0.00</strong>
+                </div>
+                <div class="d-flex justify-content-between mb-3">
+                    <span>Shipping</span>
+                    <span id="shippingCost">Free</span>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between mb-3">
+                    <strong>Total</strong>
+                    <strong id="cartTotal">$0.00</strong>
+                </div>
+                <button class="btn btn-primary-custom w-100" data-bs-toggle="offcanvas"
+                    data-bs-target="#checkoutOffcanvas">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="wishlistOffcanvas">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Wishlist (<span id="wishlistItemCount">0</span>)</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body" id="wishlistItems">
+            <div class="empty-state">
+                <i class="fa-regular fa-heart"></i>
+                <p>No items in your wishlist</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="checkoutOffcanvas" style="width: 500px;">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Checkout</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <form id="checkoutForm">
+                <h6 class="mb-3">Shipping Address</h6>
+                <div class="mb-3"><input type="text" class="form-control" placeholder="Full Name" required></div>
+                <div class="mb-3"><input type="email" class="form-control" placeholder="Email" required></div>
+                <div class="mb-3"><input type="text" class="form-control" placeholder="Address" required></div>
+                <div class="row mb-3">
+                    <div class="col-6"><input type="text" class="form-control" placeholder="City" required></div>
+                    <div class="col-6"><input type="text" class="form-control" placeholder="ZIP Code" required></div>
+                </div>
+
+                <h6 class="mb-3 mt-4">Payment Method</h6>
+                <div class="payment-methods text-center mb-3">
+                    <img src="https://img.icons8.com/color/48/visa.png" alt="Visa">
+                    <img src="https://img.icons8.com/color/48/mastercard.png" alt="Mastercard">
+                    <img src="https://img.icons8.com/color/48/paypal.png" alt="PayPal">
+                </div>
+
+                <div class="mb-3"><input type="text" class="form-control" placeholder="Card Number" required></div>
+                <div class="row mb-3">
+                    <div class="col-6"><input type="text" class="form-control" placeholder="MM/YY" required></div>
+                    <div class="col-6"><input type="text" class="form-control" placeholder="CVV" required></div>
+                </div>
+
+                <div class="checkout-summary mt-4 p-3">
+                    <div class="d-flex justify-content-between mb-2"><span>Subtotal</span><strong
+                            id="checkoutSubtotal">$0.00</strong></div>
+                    <div class="d-flex justify-content-between mb-2"><span>Shipping</span><span>Free</span></div>
+                    <hr>
+                    <div class="d-flex justify-content-between"><strong>Total</strong><strong
+                            id="checkoutTotal">$0.00</strong></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary-custom w-100 mt-3">Complete Order</button>
+            </form>
+        </div>
+    </div>
+
+        <footer class="footer py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="text-white mb-3">Lumina Skincare</h5>
+                    <p>Natural beauty, scientifically proven. Experience the glow you deserve.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-twitter"></i></a>
+                        <a href="#"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="text-white mb-3">Shop</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">All Products</a></li>
+                        <li class="mb-2"><a href="#">Best Sellers</a></li>
+                        <li class="mb-2"><a href="#">New Arrivals</a></li>
+                        <li class="mb-2"><a href="#">Gift Sets</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="text-white mb-3">Company</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">About Us</a></li>
+                        <li class="mb-2"><a href="#">Our Story</a></li>
+                        <li class="mb-2"><a href="#">Ingredients</a></li>
+                        <li class="mb-2"><a href="#">Sustainability</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="text-white mb-3">Support</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">Contact</a></li>
+                        <li class="mb-2"><a href="#">FAQ</a></li>
+                        <li class="mb-2"><a href="#">Shipping</a></li>
+                        <li class="mb-2"><a href="#">Returns</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="text-white mb-3">Legal</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">Privacy Policy</a></li>
+                        <li class="mb-2"><a href="#">Terms of Service</a></li>
+                        <li class="mb-2"><a href="#">Accessibility</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2025 Lumina Skincare. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">Made with love for beautiful skin</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Scripts -->
+    <script src="./bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./aos-2/dist/aos.js"></script>
+
+    <script>
+        AOS.init({ duration: 800, easing: 'ease-in-out', once: true });
+
+        const products = [
+            { id: 1, name: "Radiance Vitamin C Serum", price: 68, oldPrice: null, category: "serums", img: "./img/vintage-remedy-glow-stockcake.jpg", featured: true },
+            { id: 2, name: "Midnight Renewal Cream", price: 82, oldPrice: 98, category: "moisturizers", img: "./img/velvety-moisture-cream-stockcake.jpg", sale: true },
+            { id: 3, name: "Gentle Foaming Cleanser", price: 38, oldPrice: null, category: "cleansers", img: "./img/elegant-cosmetic-product-stockcake.jpg" },
+            { id: 4, name: "Hydrating Rose Mist", price: 42, oldPrice: null, category: "serums", img: "./img/rose toner.jpg" },
+            { id: 5, name: "Detox Clay Mask", price: 55, oldPrice: 68, category: "masks", img: "./img/facial mask.jpg", sale: true },
+            { id: 6, name: "Lumina Glow Set", price: 150, oldPrice: 185, category: "sets", img: "./img/skincare-product-collection-stockcake.jpg", sale: true },
+            { id: 7, name: "Daily Defense Moisturizer", price: 65, oldPrice: null, category: "moisturizers", img: "./img/stock2.jpg" },
+            { id: 8, name: "Exfoliating Gel Cleanser", price: 40, oldPrice: null, category: "cleansers", img: "./img/radiance serum.jpg" },
+            { id: 9, name: "Bright Niacinamide Serum", price: 74, oldPrice: null, category: "serums", img: "./img/exfoliating cleanser.jpg" },
+            { id: 10, name: "Hyaluronic Acid Hydrator", price: 58, oldPrice: 72, category: "serums", img: "./img/eye cream.jpg", sale: true },
+            { id: 11, name: "Calming Chamomile Toner", price: 36, oldPrice: null, category: "cleansers", img: "./img/foaming.jpg" },
+            { id: 12, name: "Retinol Night Repair", price: 88, oldPrice: 110, category: "moisturizers", img: "./img/calming gel.jpg", sale: true },
+            { id: 13, name: "Purifying Charcoal Mask", price: 48, oldPrice: null, category: "masks", img: "./img/brightening serum.jpg" },
+            { id: 14, name: "Lumina Essentials Trio", price: 120, oldPrice: 155, category: "sets", img: "./img/stock3.jpg", sale: true },
+            { id: 15, name: "Soothing Aloe Vera Gel", price: 32, oldPrice: null, category: "moisturizers", img: "./img/stock3.jpg" },
+            { id: 16, name: "Vitamin E Antioxidant Oil", price: 70, oldPrice: null, category: "serums", img: "./img/stock3.jpg" },
+            { id: 17, name: "Enzyme Exfoliating Scrub", price: 45, oldPrice: 58, category: "cleansers", img: "./img/stock3.jpg", sale: true },
+            { id: 18, name: "Overnight Renewal Mask", price: 62, oldPrice: null, category: "masks", img: "./img/stock3.jpg" },
+            { id: 19, name: "Ultra-Rich Barrier Cream", price: 78, oldPrice: 95, category: "moisturizers", img: "./img/stock3.jpg", sale: true },
+            { id: 20, name: "Mini Travel Skincare Kit", price: 65, oldPrice: 85, category: "sets", img: "./img/stock3.jpg", sale: true },
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('luminaCart')) || [];
+        let wishlist = JSON.parse(localStorage.getItem('luminaWishlist')) || [];
+
+        const fmt = (n) => `$${Number(n).toFixed(2)}`;
+
+        function renderProducts(filter = 'all', sort = 'featured') {
+            let filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+            const $grid = document.getElementById('productsGrid');
+
+            if (sort === 'price-low') filtered.sort((a, b) => a.price - b.price);
+            if (sort === 'price-high') filtered.sort((a, b) => b.price - a.price);
+            if (sort === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name));
+
+            $grid.innerHTML = filtered.map(p => `
+                <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="${(p.id % 4) * 100}">
+                    <div class="product-card" data-product-id="${p.id}">
+                        <div class="product-img">
+                            <img src="${p.img}" alt="${p.name}">
+                            ${p.sale ? '<span class="badge-sale">SALE</span>' : ''}
+                        </div>
+                        <div class="product-info text-center">
+                            <h5>${p.name}</h5>
+                            <p class="text-muted mb-2">${p.category.charAt(0).toUpperCase() + p.category.slice(1)}</p>
+                            <p class="price">$${p.price.toFixed(2)} ${p.oldPrice ? `<span class="old-price">$${p.oldPrice.toFixed(2)}</span>` : ''}</p>
+                            <button class="btn btn-add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+
+            document.querySelectorAll('.product-card').forEach(card => {
+                const id = Number(card.dataset.productId);
+                const prod = products.find(p => p.id === id);
+                card.dataset.product = JSON.stringify(prod);
+
+                const $heart = document.createElement('div');
+                $heart.className = 'action-icon';
+                $heart.innerHTML = '<i class="fa-regular fa-heart"></i>';
+                card.querySelector('.product-info').insertBefore($heart, card.querySelector('.btn-add-to-cart'));
+
+                if (wishlist.some(i => i.id === id)) $heart.classList.add('wishlist-active');
+
+                $heart.addEventListener('click', () => toggleWishlist(prod, $heart));
+                card.querySelector('.btn-add-to-cart').addEventListener('click', () => addToCart(prod));
+            });
+        }
+
+
+        function addToCart(p) {
+            const existing = cart.find(i => i.id === p.id);
+            if (existing) existing.qty++;
+            else cart.push({ ...p, qty: 1 });
+            saveCart();
+            renderCart();
+        }
+
+        function toggleWishlist(p, $heart) {
+            const idx = wishlist.findIndex(i => i.id === p.id);
+            if (idx > -1) {
+                wishlist.splice(idx, 1);
+                $heart.classList.remove('wishlist-active');
+            } else {
+                wishlist.push(p);
+                $heart.classList.add('wishlist-active');
+            }
+            saveWishlist();
+            renderWishlist();
+        }
+
+        function renderCart() {
+            const $items = document.getElementById('cartItems');
+            const $footer = document.getElementById('cartFooter');
+            const $count = document.querySelector('.cart-count');
+            const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+            document.getElementById('cartItemCount').textContent = totalItems;
+            $count.textContent = totalItems;
+
+            if (cart.length === 0) {
+                $items.innerHTML = `<div class="empty-state"><i class="fa-solid fa-shopping-cart"></i><p>Your cart is empty</p><a href="shop.html" class="btn btn-primary-custom btn-sm">Continue Shopping</a></div>`;
+                $footer.style.display = 'none';
+                return;
+            }
+
+            const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            document.getElementById('cartSubtotal').textContent = fmt(subtotal);
+            document.getElementById('cartTotal').textContent = fmt(subtotal);
+            $footer.style.display = 'block';
+
+            $items.innerHTML = cart.map(item => `
+                <div class="cart-item d-flex align-items-center">
+                    <img src="${item.img}" alt="${item.name}">
+                    <div class="flex-grow-1 ms-3">
+                        <h6 class="mb-0">${item.name}</h6>
+                        <small class="text-muted">${fmt(item.price)} each</small>
+                        <div class="quantity-control mt-1">
+                            <div class="quantity-btn" data-id="${item.id}" data-dir="-1">-</div>
+                            <span>${item.qty}</span>
+                            <div class="quantity-btn" data-id="${item.id}" data-dir="1">+</div>
+                        </div>
+                    </div>
+                    <div class="text-end">
+                        <strong>${fmt(item.price * item.qty)}</strong>
+                        <button class="btn-close btn-sm ms-2 text-danger" data-id="${item.id}" data-type="cart"></button>
+                    </div>
+                </div>`).join('');
+
+            $items.querySelectorAll('.quantity-btn').forEach(btn => {
+                btn.addEventListener('click', e => {
+                    const id = Number(e.target.dataset.id);
+                    const dir = Number(e.target.dataset.dir);
+                    const idx = cart.findIndex(i => i.id === id);
+                    if (idx > -1) {
+                        cart[idx].qty = Math.max(1, cart[idx].qty + dir);
+                        saveCart();
+                        renderCart();
+                    }
+                });
+            });
+
+            $items.querySelectorAll('button[data-type="cart"]').forEach(btn => {
+                btn.addEventListener('click', e => {
+                    const id = Number(e.target.dataset.id);
+                    cart = cart.filter(i => i.id !== id);
+                    saveCart();
+                    renderCart();
+                });
+            });
+        }
+
+        function renderWishlist() {
+            const $items = document.getElementById('wishlistItems');
+            const $count = document.querySelector('.wishlist-count');
+            document.getElementById('wishlistItemCount').textContent = wishlist.length;
+            $count.textContent = wishlist.length;
+
+            if (wishlist.length === 0) {
+                $items.innerHTML = `<div class="empty-state"><i class="fa-regular fa-heart"></i><p>No items in your wishlist</p></div>`;
+                return;
+            }
+
+            $items.innerHTML = wishlist.map(item => `
+                <div class="cart-item d-flex align-items-center">
+                    <img src="${item.img}" alt="${item.name}">
+                    <div class="flex-grow-1 ms-3">
+                        <h6 class="mb-0">${item.name}</h6>
+                        <small class="text-muted">${fmt(item.price)}</small>
+                    </div>
+                    <div class="text-end">
+                        <button class="btn btn-primary-custom btn-sm me-2 add-to-cart-from-wish" data-id="${item.id}">Add to Cart</button>
+                        <button class="btn-close btn-sm text-danger" data-id="${item.id}" data-type="wish"></button>
+                    </div>
+                </div>`).join('');
+
+            $items.querySelectorAll('.add-to-cart-from-wish').forEach(btn => {
+                btn.addEventListener('click', e => {
+                    const id = Number(e.target.dataset.id);
+                    const prod = wishlist.find(i => i.id === id);
+                    if (prod) addToCart(prod);
+                    wishlist = wishlist.filter(i => i.id !== id);
+                    saveWishlist();
+                    renderWishlist();
+                    renderCart();
+                });
+            });
+
+            $items.querySelectorAll('button[data-type="wish"]').forEach(btn => {
+                btn.addEventListener('click', e => {
+                    const id = Number(e.target.dataset.id);
+                    wishlist = wishlist.filter(i => i.id !== id);
+                    saveWishlist();
+                    renderWishlist();
+                });
+            });
+        }
+
+        function saveCart() { localStorage.setItem('luminaCart', JSON.stringify(cart)); }
+        function saveWishlist() { localStorage.setItem('luminaWishlist', JSON.stringify(wishlist)); }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderProducts(btn.dataset.filter, document.getElementById('sortSelect').value);
+            });
+        });
+
+        document.getElementById('sortSelect').addEventListener('change', e => {
+            const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+            renderProducts(activeFilter, e.target.value);
+        });
+
+        document.getElementById('checkoutForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            document.getElementById('checkoutSubtotal').textContent = fmt(subtotal);
+            document.getElementById('checkoutTotal').textContent = fmt(subtotal);
+
+            setTimeout(() => {
+                const toast = document.createElement('div');
+                toast.className = 'position-fixed bottom-0 end-0 p-3';
+                toast.style.zIndex = 1055;
+                toast.innerHTML = `<div class="toast align-items-center text-white bg-success border-0" role="alert">
+                    <div class="d-flex"><div class="toast-body">Order placed successfully! Thank you for shopping with Lumina.</div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div></div>`;
+                document.body.appendChild(toast);
+                const bsToast = new bootstrap.Toast(toast.querySelector('.toast'));
+                bsToast.show();
+                setTimeout(() => toast.remove(), 6000);
+
+                cart = [];
+                saveCart();
+                renderCart();
+                bootstrap.Offcanvas.getInstance(document.getElementById('checkoutOffcanvas')).hide();
+            }, 800);
+        });
+
+        renderProducts();
+        renderCart();
+        renderWishlist();
+    </script>
+</body>
+
+</html>

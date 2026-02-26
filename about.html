@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Lumina Skincare</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="./bootstrap-5.0.2-dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- AOS -->
+    <link href="./aos-2/dist/aos.css" rel="stylesheet">
+
+      <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="./fontawesome-free-6.4.0-web/css/all.css">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #d4a373;
+            --secondary: #faf7f5;
+            --accent: #8b5e3c;
+            --text: #4a3f35;
+            --light: #f8f5f3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Playfair Display', serif;
+            color: var(--accent);
+        }
+
+        /* Navbar (Same as Index) */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background-color: #f0f0f0;
+            box-shadow: 0 6px 4px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(240, 240, 240, 0.95);
+            backdrop-filter: blur(8px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #6b4c2e;
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-icon {
+            font-size: 1.2rem;
+            color: var(--primary);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-count,
+        .wishlist-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+         .nav-icon-user {
+            font-size: 1.7rem;
+            color: var(--primary);
+            padding-bottom: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-icon-user:hover {
+            color: var(--accent);
+            transform: scale(1.1);
+        }
+       .user-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+            transition: all 0.3s;
+        }
+
+        .user-avatar:hover {
+            border-color: var(--accent);
+        }
+
+        .nav-toggle {
+            display: none;
+        }
+
+        .hamburger {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                gap: 1rem;
+                margin-top: 1rem;
+                order: 4;
+            }
+
+            .hamburger {
+                display: flex;
+                order: 3;
+                margin-left: auto;
+                flex-direction: column;
+                gap: 0.3rem;
+                cursor: pointer;
+            }
+
+            .hamburger span {
+                width: 25px;
+                height: 3px;
+                background-color: #333;
+                transition: all 0.3s;
+            }
+
+            .nav-toggle:checked+.hamburger+.nav-links {
+                display: flex;
+            }
+
+            .nav-toggle:checked+.hamburger span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .nav-toggle:checked+.hamburger span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .nav-toggle:checked+.hamburger span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+        }
+
+        .about-hero {
+            background: linear-gradient(rgba(96, 84, 72, 0.7), rgba(82, 70, 59, 0.7)), url('./img/stunning-afro-beauty-stockcake.jpg') center/cover no-repeat;
+            background-attachment: fixed;
+            height: 50vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(212, 163, 115, 0.4), rgba(139, 94, 60, 0.3));
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            color: white;
+            font-weight: 700;
+            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.5);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn-light-custom {
+            background: white;
+            color: var(--accent);
+            border: none;
+            padding: 0.9rem 2.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-light-custom:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(212, 163, 115, 0.3);
+        }
+
+
+        .story-section {
+            background: var(--secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,30 Q50,10 100,30 L100,100 L0,100 Z" fill="%23d4a373" opacity="0.1"/></svg>') top/cover no-repeat;
+        }
+
+        .story-card {
+            background: white;
+            border-radius: 25px;
+            padding: 3rem;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(212, 163, 115, 0.15);
+            height: 100%;
+            transition: all 0.4s ease;
+        }
+
+        .story-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
+        }
+
+        .story-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(212, 163, 115, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+
+        .value-item {
+            text-align: center;
+            padding: 2rem;
+            transition: all 0.3s;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(212, 163, 115, 0.15);
+            border-radius: 25px;
+            transition: all 0.4s ease;
+        }
+
+        .value-item:hover {
+            transform: translateY(-14px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
+        }
+
+        .value-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+
+        .team-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .team-img {
+            height: 400px;
+            overflow: hidden;
+        }
+
+        .team-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            transition: transform 0.5s ease;
+        }
+
+        .team-card:hover .team-img img {
+            transform: scale(1.1);
+        }
+
+        .team-info {
+            padding: 1.5rem;
+        }
+
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            background: rgba(212, 163, 115, 0.15);
+            color: var(--primary);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 0.4rem;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+
+        .stats-section {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,70 Q50,50 100,70 L100,100 L0,100 Z" fill="white" opacity="0.08"/></svg>') bottom/cover no-repeat;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+
+        #cta-button {
+            background-color: var(--primary);
+            color: white;
+            border-radius: 55px;
+            border: none;
+            transition: all 0.3s;
+        }
+
+        #cta-button:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+            color: var(--primary);
+            background-color: white;
+        }
+
+
+        .about-cta {
+            background: var(--light);
+        }
+
+         .footer {
+            background-color: #4a3f35;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .footer a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: var(--primary);
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(212, 163, 115, 0.2);
+            color: white;
+            border-radius: 50%;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            .about-hero h1 {
+                font-size: 3.2rem;
+            }
+
+            .about-hero p {
+                font-size: 1.1rem;
+            }
+
+            .story-card {
+                padding: 2rem;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="./img/Lunina logo (1).png" alt="Lumina" width="50px">
+            <span>Lumina</span>
+        </div>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+        <label for="nav-toggle" class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+        <div class="nav-links">
+            <a class="nav-link" href="Index.html">Home</a>
+            <a class="nav-link" href="blog.html">Blog</a>
+            <a class="nav-link" href="shop.html">Shop</a>
+            <a class="nav-link active" href="about.html">About</a>
+            <a class="nav-link" href="tutorial.html">Tutorials</a>
+            <a class="nav-link" href="contact.html">Contact</a>
+        </div>
+        <div class="nav-icons">
+            <div class="nav-icon" data-bs-toggle="offcanvas" data-bs-target="#wishlistOffcanvas">
+                <i class="fa-regular fa-heart"></i>
+                <span class="wishlist-count">0</span>
+            </div>
+            <div class="nav-icon" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count">0</span>
+            </div>
+           <a href="profile.html" class="nav-icon-user" title="My Account">
+                <i class="bi bi-person-circle"></i>
+                <!-- <img src="./img/user-avatar.jpg" alt="User" class="user-avatar"> -->
+            </a>
+        </div>
+    </nav>
+
+    
+    <section class="about-hero">
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1200">
+            <h1>Our Story</h1>
+            <p>Crafted with passion in Owerri, Nigeria — where nature meets science for radiant, healthy skin.</p>
+            <a href="#our-mission" class="btn btn-light-custom">Discover More</a>
+        </div>
+    </section>
+
+  
+    <section id="our-mission" class="py-5 story-section">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="story-card">
+                        <div class="story-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <h3>Our Mission</h3>
+                        <p class="text-muted">To empower every individual with clean, effective, and luxurious skincare
+                            that celebrates natural beauty sourced ethically and made with love.</p>
+                        <p class="text-muted">We believe skincare should be simple, sustainable, and transformative. Every product is
+                            designed to nourish your skin and uplift your confidence.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="story-card">
+                        <div class="story-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3>Our Vision</h3>
+                        <p class="text-muted">To become Africa's most trusted natural skincare brand, inspiring a global
+                            movement of conscious beauty.</p>
+                        <p class="text-muted">From Owerri to the world we're building a legacy of purity, innovation, and community impact.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Our Core Values</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h5>Purity</h5>
+                        <p class="text-muted">100% natural, clean ingredients. No toxins, no compromises.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <h5>Ethics</h5>
+                        <p class="text-muted">Cruelty-free, fair trade, and community-focused.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="fas fa-globe-africa"></i>
+                        </div>
+                        <h5>Sustainability</h5>
+                        <p class="text-muted">Eco-friendly packaging, carbon-neutral production.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Meet Our Team</h2>
+                <p class="text-muted">Passionate experts behind every bottle</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="team-card">
+                        <div class="team-img">
+                            <img src="./img/elegant-woman-posing-stockcake.jpg" alt="Dr. Chioma Okeke">
+                        </div>
+                        <div class="team-info">
+                            <h5>Dr. Chioma Okeke</h5>
+                            <p class="text-muted">Founder & Formulator</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="team-card">
+                        <div class="team-img">
+                            <img src="./img/confident-pixel-professional-stockcake.jpg" alt="Emeka Nwosu">
+                        </div>
+                        <div class="team-info">
+                            <h5>Emeka Nwosu</h5>
+                            <p class="text-muted">Head of Operations</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="team-card">
+                        <div class="team-img">
+                            <img src="./img/strength-meets-grace-stockcake.jpg" alt="Adaora Eze">
+                        </div>
+                        <div class="team-info">
+                            <h5>Adaora Eze</h5>
+                            <p class="text-muted">Creative Director</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-behance"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <section class="py-5 stats-section">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-number">50K+</div>
+                    <p>Happy Customers</p>
+                </div>
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-number">100%</div>
+                    <p>Natural Ingredients</p>
+                </div>
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-number">2+</div>
+                    <p>Years in Business</p>
+                </div>
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stat-number">40</div>
+                    <p>Premium Products</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="py-5 about-cta">
+        <div class="container text-center" data-aos="zoom-in">
+            <h2>Ready to Glow Naturally?</h2>
+            <p class="lead mb-4">Join thousands of happy customers experiencing the Lumina difference.</p>
+            <a href="shop.html" class="btn btn-primary-custom px-5 py-3" id="cta-button">Shop Now</a>
+        </div>
+    </section>
+
+    
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Your Cart (<span id="cartItemCount">0</span>)</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body" id="cartItems">
+            <div class="text-center py-5 text-muted">
+                <i class="fa-solid fa-shopping-cart fa-3x mb-3"></i>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="wishlistOffcanvas">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Wishlist (<span id="wishlistItemCount">0</span>)</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body" id="wishlistItems">
+            <div class="text-center py-5 text-muted">
+                <i class="fa-regular fa-heart fa-3x mb-3"></i>
+                <p>No items saved yet</p>
+            </div>
+        </div>
+    </div>
+
+        <footer class="footer py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="text-white mb-3">Lumina Skincare</h5>
+                    <p>Natural beauty, scientifically proven. Experience the glow you deserve.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-twitter"></i></a>
+                        <a href="#"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="text-white mb-3">Shop</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">All Products</a></li>
+                        <li class="mb-2"><a href="#">Best Sellers</a></li>
+                        <li class="mb-2"><a href="#">New Arrivals</a></li>
+                        <li class="mb-2"><a href="#">Gift Sets</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="text-white mb-3">Company</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">About Us</a></li>
+                        <li class="mb-2"><a href="#">Our Story</a></li>
+                        <li class="mb-2"><a href="#">Ingredients</a></li>
+                        <li class="mb-2"><a href="#">Sustainability</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="text-white mb-3">Support</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">Contact</a></li>
+                        <li class="mb-2"><a href="#">FAQ</a></li>
+                        <li class="mb-2"><a href="#">Shipping</a></li>
+                        <li class="mb-2"><a href="#">Returns</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="text-white mb-3">Legal</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">Privacy Policy</a></li>
+                        <li class="mb-2"><a href="#">Terms of Service</a></li>
+                        <li class="mb-2"><a href="#">Accessibility</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2025 Lumina Skincare. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">Made with love for beautiful skin</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+   
+    <script src="./bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./aos-2/dist/aos.js"></script>
+
+    <script>
+        AOS.init({ duration: 900, easing: 'ease-out-cubic', once: true });
+
+    
+        let cart = JSON.parse(localStorage.getItem('luminaCart')) || [];
+        let wishlist = JSON.parse(localStorage.getItem('luminaWishlist')) || [];
+
+        function updateCounts() {
+            const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+            document.querySelectorAll('#cartItemCount, .cart-count').forEach(el => el.textContent = totalItems);
+            document.querySelectorAll('#wishlistItemCount, .wishlist-count').forEach(el => el.textContent = wishlist.length);
+        }
+
+        updateCounts();
+    </script>
+</body>
+
+</html>

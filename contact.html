@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Lumina Skincare</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="./bootstrap-5.0.2-dist/css/bootstrap.min.css" rel="stylesheet">
+
+      <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <!-- AOS -->
+    <link href="./aos-2/dist/aos.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="./fontawesome-free-6.4.0-web/css/all.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #d4a373;
+            --secondary: #faf7f5;
+            --accent: #8b5e3c;
+            --text: #4a3f35;
+            --light: #f8f5f3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            color: var(--accent);
+        }
+
+    
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background-color: #f0f0f0;
+            box-shadow: 0 6px 4px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(240, 240, 240, 0.95);
+            backdrop-filter: blur(8px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #6b4c2e;
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-icon {
+            font-size: 1.2rem;
+            color: var(--primary);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-count, .wishlist-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+      
+         .nav-icon-user {
+            font-size: 1.7rem;
+            color: var(--primary);
+            padding-bottom: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-icon-user:hover {
+            color: var(--accent);
+            transform: scale(1.1);
+        }
+       .user-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+            transition: all 0.3s;
+        }
+
+        .user-avatar:hover {
+            border-color: var(--accent);
+        }
+
+        .nav-toggle { display: none; }
+        .hamburger { display: none; }
+
+        @media (max-width: 768px) {
+            .navbar { flex-wrap: wrap; }
+            .nav-links { display: none; flex-direction: column; width: 100%; text-align: center; gap: 1rem; margin-top: 1rem; order: 4; }
+            .hamburger { display: flex; order: 3; margin-left: auto; flex-direction: column; gap: 0.3rem; cursor: pointer; }
+            .hamburger span { width: 25px; height: 3px; background-color: #333; transition: all 0.3s; }
+            .nav-toggle:checked + .hamburger + .nav-links { display: flex; }
+            .nav-toggle:checked + .hamburger span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+            .nav-toggle:checked + .hamburger span:nth-child(2) { opacity: 0; }
+            .nav-toggle:checked + .hamburger span:nth-child(3) { transform: rotate(-45deg) translate(7px, -6px); }
+        }
+
+        
+        .contact-hero {
+            background: url('./img/cream-being-dispensed-stockcake.jpg') center/cover no-repeat;
+            height: 40vh;
+            background-attachment: fixed;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            color: white;
+            text-align: center;
+        }
+
+        .contact-hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(45deg, rgba(74, 63, 53, 0.8), rgba(139, 94, 60, 0.6));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            padding: 0 2rem;
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 3px 15px rgba(0,0,0,0.4);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            font-weight: 300;
+            margin-bottom: 2.2rem;
+        }
+
+        .btn-outline-light-custom {
+            border: none;
+            color: white;
+            background-color: var(--primary);
+            padding: 0.8rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline-light-custom:hover {
+            background: white;
+            color: var(--primary);
+              transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(139, 94, 60, 0.3);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,20 Q50,0 100,20 L100,100 L0,100 Z" fill="%23d4a373" opacity="0.08"/></svg>') top/cover no-repeat;
+        }
+
+        .contact-form-container {
+            background: white;
+            border-radius: 25px;
+            padding: 3.5rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(212, 163, 115, 0.15);
+            position: relative;
+            z-index: 2;
+        }
+
+        .form-floating > label {
+            color: #777;
+        }
+
+        .form-control, .form-select {
+            border: 1.5px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 1rem 1.2rem;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.25rem rgba(212, 163, 115, 0.2);
+        }
+
+        .btn-submit {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 6px 20px rgba(212, 163, 115, 0.3);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(139, 94, 60, 0.4);
+            color: var(--primary);
+            background-color: white;
+        }
+
+        .success-alert {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            border-radius: 15px;
+            padding: 1.2rem 1.5rem;
+            margin-top: 1.5rem;
+            display: none;
+            animation: slideDown 0.6s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Info Pills */
+        .info-pill {
+            background: rgba(212, 163, 115, 0.12);
+            border: 1px solid rgba(212, 163, 115, 0.3);
+            border-radius: 50px;
+            padding: 1rem 1.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.95rem;
+            color: var(--text);
+            transition: all 0.3s;
+        }
+
+        .info-pill:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .info-pill i {
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+
+        .info-pill:hover i {
+            color: white;
+        }
+
+        
+        .map-wrapper {
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+            height: 450px;
+            margin-top: 3rem;
+        }
+
+                .footer {
+            background-color: #4a3f35;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .footer a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: var(--primary);
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(212, 163, 115, 0.2);
+            color: white;
+            border-radius: 50%;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .contact-hero h1 { font-size: 3.2rem; }
+            .contact-hero p { font-size: 1.1rem; }
+            .contact-form-container { padding: 2rem; }
+            .info-pill { display: block; text-align: center; margin-bottom: 1rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="./img/Lunina logo (1).png" alt="Lumina" width="50px">
+            <span>Lumina</span>
+        </div>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+        <label for="nav-toggle" class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+        <div class="nav-links">
+            <a class="nav-link" href="Index.html">Home</a>
+            <a class="nav-link" href="blog.html">Blog</a>
+            <a class="nav-link" href="shop.html">Shop</a>
+            <a class="nav-link" href="about.html">About</a>
+            <a class="nav-link" href="tutorial.html">Tutorials</a>
+            <a class="nav-link active" href="contact.html">Contact</a>
+        </div>
+        <div class="nav-icons">
+            <div class="nav-icon" data-bs-toggle="offcanvas" data-bs-target="#wishlistOffcanvas">
+                <i class="fa-regular fa-heart"></i>
+                <span class="wishlist-count">0</span>
+            </div>
+            <div class="nav-icon" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count">0</span>
+            </div>
+           <a href="profile.html" class="nav-icon-user" title="My Account">
+                <i class="bi bi-person-circle"></i>
+                <!-- <img src="./img/user-avatar.jpg" alt="User" class="user-avatar"> -->
+            </a>
+        </div>
+    </nav>
+
+    
+    <section class="contact-hero">
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1200">
+            <h1>Let's Connect</h1>
+            <p>Have Questions? We're here to make your skincare journey flawless.</p>
+            <a href="#contact-form" class="btn btn-outline-light-custom">Send a Message</a>
+        </div>
+    </section>
+
+    
+    <section id="contact-form" class="py-5 contact-section">
+        <div class="container position-relative">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="contact-form-container" data-aos="fade-up" data-aos-delay="200">
+                        <div class="text-center mb-5">
+                            <h2>Drop Us a Line</h2>
+                            <p class="text-muted">Fill out the form below and we'll get back to you within 24 hours.</p>
+                        </div>
+
+                        
+                        <div class="d-flex flex-wrap justify-content-center gap-3 mb-5">
+                            <div class="info-pill" data-aos="fade-up" data-aos-delay="100">
+                                <i class="fas fa-envelope"></i>
+                                <span>LuminaSkin@gmail.com</span>
+                            </div>
+                            <div class="info-pill" data-aos="fade-up" data-aos-delay="200">
+                                <i class="fas fa-phone"></i>
+                                <span>+234 916 057 2388</span>
+                            </div>
+                            <div class="info-pill" data-aos="fade-up" data-aos-delay="300">
+                                <i class="fas fa-clock"></i>
+                                <span>Mon-Fri: 9AM-6PM</span>
+                            </div>
+                        </div>
+
+                    
+                        <form id="contactForm">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="firstName" placeholder="First Name" required>
+                                        <label for="firstName">First Name</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="lastName" placeholder="Last Name" required>
+                                        <label for="lastName">Last Name</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-floating">
+                                        <input type="email" class="form-control" id="email" placeholder="Email" required>
+                                        <label for="email">Email Address</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-floating">
+                                        <select class="form-select" id="subject" required>
+                                            <option value="">Choose a topic...</option>
+                                            <option>Product Questions</option>
+                                            <option>Order Help</option>
+                                            <option>Wholesale</option>
+                                            <option>Press & Media</option>
+                                            <option>Feedback</option>
+                                        </select>
+                                        <label for="subject">Subject</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-floating">
+                                        <textarea class="form-control" id="message" style="height: 140px" placeholder="Your Message" required></textarea>
+                                        <label for="message">Your Message</label>
+                                    </div>
+                                </div>
+                                <div class="col-12 text-center">
+                                    <button type="submit" class="btn btn-submit">
+                                        <i class="fas fa-paper-plane me-2"></i> Send Message
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="successAlert" class="success-alert">
+                                <i class="fas fa-check-circle me-2"></i>
+                                <strong>Thank you!</strong> Your message has been sent. We'll reply soon.
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="map-wrapper" data-aos="zoom-in" data-aos-delay="400">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3971.585678451395!2d7.011274614771!3d5.485001396493!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x104ad4c6b5b5b5b5%3A0x8f8f8f8f8f8f8f8f!2sOwerri%2C%20Imo%20State%2C%20Nigeria!5e0!3m2!1sen!2sng!4v1634567890123!5m2!1sen!2sng" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Your Cart (<span id="cartItemCount">0</span>)</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body" id="cartItems">
+            <div class="text-center py-5 text-muted">
+                <i class="fa-solid fa-shopping-cart fa-3x mb-3"></i>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="wishlistOffcanvas">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Wishlist (<span id="wishlistItemCount">0</span>)</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body" id="wishlistItems">
+            <div class="text-center py-5 text-muted">
+                <i class="fa-regular fa-heart fa-3x mb-3"></i>
+                <p>No items saved yet</p>
+            </div>
+        </div>
+    </div>
+
+        <footer class="footer py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="text-white mb-3">Lumina Skincare</h5>
+                    <p>Natural beauty, scientifically proven. Experience the glow you deserve.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-twitter"></i></a>
+                        <a href="#"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="text-white mb-3">Shop</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">All Products</a></li>
+                        <li class="mb-2"><a href="#">Best Sellers</a></li>
+                        <li class="mb-2"><a href="#">New Arrivals</a></li>
+                        <li class="mb-2"><a href="#">Gift Sets</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="text-white mb-3">Company</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">About Us</a></li>
+                        <li class="mb-2"><a href="#">Our Story</a></li>
+                        <li class="mb-2"><a href="#">Ingredients</a></li>
+                        <li class="mb-2"><a href="#">Sustainability</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="text-white mb-3">Support</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">Contact</a></li>
+                        <li class="mb-2"><a href="#">FAQ</a></li>
+                        <li class="mb-2"><a href="#">Shipping</a></li>
+                        <li class="mb-2"><a href="#">Returns</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="text-white mb-3">Legal</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">Privacy Policy</a></li>
+                        <li class="mb-2"><a href="#">Terms of Service</a></li>
+                        <li class="mb-2"><a href="#">Accessibility</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2025 Lumina Skincare. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">Made with love for beautiful skin</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="./bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./aos-2/dist/aos.js"></script>
+
+    <script>
+        AOS.init({ duration: 900, easing: 'ease-out-cubic', once: true });
+
+        
+        let cart = JSON.parse(localStorage.getItem('luminaCart')) || [];
+        let wishlist = JSON.parse(localStorage.getItem('luminaWishlist')) || [];
+
+        function updateCounts() {
+            const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+            document.querySelectorAll('#cartItemCount, .cart-count').forEach(el => el.textContent = totalItems);
+            document.querySelectorAll('#wishlistItemCount, .wishlist-count').forEach(el => el.textContent = wishlist.length);
+        }
+
+        updateCounts();
+
+        
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('.btn-submit');
+            const originalHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.innerHTML = originalHTML;
+                this.reset();
+                const alert = document.getElementById('successAlert');
+                alert.style.display = 'block';
+                setTimeout(() => alert.style.display = 'none', 6000);
+            }, 1800);
+        });
+    </script>
+</body>
+
+</html>

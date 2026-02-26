@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | Lumina Skincare</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="./bootstrap-5.0.2-dist/css/bootstrap.min.css" rel="stylesheet">
+
+      <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <!-- AOS -->
+    <link href="./aos-2/dist/aos.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="./fontawesome-free-6.4.0-web/css/all.css">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #d4a373;
+            --secondary: #faf7f5;
+            --accent: #8b5e3c;
+            --text: #4a3f35;
+            --light: #f8f5f3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Playfair Display', serif;
+            color: var(--accent);
+        }
+
+    
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background-color: #f0f0f0;
+            box-shadow: 0 6px 4px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(240, 240, 240, 0.95);
+            backdrop-filter: blur(8px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #6b4c2e;
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-icon {
+            font-size: 1.2rem;
+            color: var(--primary);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-count,
+        .wishlist-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+       .nav-icon-user {
+            font-size: 1.7rem;
+            color: var(--primary);
+            padding-bottom: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-icon-user:hover {
+            color: var(--accent);
+            transform: scale(1.1);
+        }
+       .user-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+            transition: all 0.3s;
+        }
+
+        .user-avatar:hover {
+            border-color: var(--accent);
+        }
+
+        .nav-toggle {
+            display: none;
+        }
+
+        .hamburger {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                gap: 1rem;
+                margin-top: 1rem;
+                order: 4;
+            }
+
+            .hamburger {
+                display: flex;
+                order: 3;
+                margin-left: auto;
+                flex-direction: column;
+                gap: 0.3rem;
+                cursor: pointer;
+            }
+
+            .hamburger span {
+                width: 25px;
+                height: 3px;
+                background-color: #333;
+                transition: all 0.3s;
+            }
+
+            .nav-toggle:checked+.hamburger+.nav-links {
+                display: flex;
+            }
+
+            .nav-toggle:checked+.hamburger span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .nav-toggle:checked+.hamburger span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .nav-toggle:checked+.hamburger span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+        }
+
+        .blog-hero {
+            background: linear-gradient(rgba(74, 63, 53, 0.7), rgba(51, 44, 37, 0.7)), url('./img/blog hero.jpg') center/cover no-repeat;
+            background-attachment: fixed;
+            height: 50vh;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .blog-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(212, 163, 115, 0.5), rgba(102, 69, 44, 0.4));
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            color: white;
+            font-weight: 700;
+            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.5);
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1.5rem 1rem 3.5rem;
+            border: 1.5px solid #ddd;
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.25rem rgba(212, 163, 115, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        /* Blog Post Card */
+        .blog-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            transition: all 0.4s ease;
+            height: 100%;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .blog-img {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .blog-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .blog-card:hover .blog-img img {
+            transform: scale(1.08);
+        }
+
+        .blog-info {
+            padding: 1.5rem;
+        }
+
+        .blog-meta {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 0.75rem;
+        }
+
+        .blog-meta span {
+            margin-right: 1rem;
+        }
+
+        .blog-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            line-height: 1.4;
+        }
+
+        .blog-excerpt {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .read-more {
+            color: var(--primary);
+            font-weight: 500;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .read-more:hover {
+            color: var(--accent);
+        }
+
+        /* Sidebar */
+        .sidebar-widget {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            margin-bottom: 2rem;
+        }
+
+        .widget-title {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.75rem;
+        }
+
+        .widget-title::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+            bottom: 0;
+            left: 0;
+        }
+
+        .category-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .category-list li {
+            margin-bottom: 0.75rem;
+        }
+
+        .category-list a {
+            color: var(--text);
+            text-decoration: none;
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            transition: color 0.3s;
+        }
+
+        .category-list a:hover {
+            color: var(--primary);
+        }
+
+        .recent-post {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .recent-post:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .recent-thumb {
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .recent-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .recent-info h6 {
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+            line-height: 1.4;
+        }
+
+        .recent-info small {
+            color: #888;
+            font-size: 0.8rem;
+        }
+
+      
+        .pagination .page-link {
+            color: var(--primary);
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: 50px;
+            margin: 0 0.25rem;
+            transition: all 0.3s;
+        }
+
+        .pagination .page-item.active .page-link {
+            background: var(--primary);
+            color: white;
+        }
+
+        .pagination .page-link:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .footer {
+            background-color: #4a3f35;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .footer a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: var(--primary);
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(212, 163, 115, 0.2);
+            color: white;
+            border-radius: 50%;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .blog-hero h1 {
+                font-size: 3rem;
+            }
+
+            .blog-hero p {
+                font-size: 1.1rem;
+            }
+
+            .search-container {
+                margin: 1.5rem auto;
+            }
+
+            .sidebar-widget {
+                margin-bottom: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="./img/Lunina logo (1).png" alt="Lumina" width="50px">
+            <span>Lumina</span>
+        </div>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+        <label for="nav-toggle" class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+        <div class="nav-links">
+            <a class="nav-link" href="Index.html">Home</a>
+            <a class="nav-link active" href="blog.html">Blog</a>
+            <a class="nav-link" href="shop.html">Shop</a>
+            <a class="nav-link" href="about.html">About</a>
+           <a class="nav-link" href="tutorial.html">Tutorials</a>
+            <a class="nav-link" href="contact.html">Contact</a>
+        </div>
+        <div class="nav-icons">
+            <div class="nav-icon" data-bs-toggle="offcanvas" data-bs-target="#wishlistOffcanvas">
+                <i class="fa-regular fa-heart"></i>
+                <span class="wishlist-count">0</span>
+            </div>
+            <div class="nav-icon" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count">0</span>
+            </div>
+            <a href="profile.html" class="nav-icon-user" title="My Account">
+                <i class="bi bi-person-circle"></i>
+                <!-- <img src="./img/user-avatar.jpg" alt="User" class="user-avatar"> -->
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="blog-hero">
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1200">
+            <h1>Skincare Insights</h1>
+            <p>Tips, routines, and expert advice for glowing skin with love.</p>
+        </div>
+    </section>
+
+    <!-- Blog Content -->
+    <section class="py-5">
+        <div class="container">
+            <!-- Search -->
+            <div class="search-container" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" placeholder="Search articles..." id="searchInput">
+            </div>
+
+            <div class="row g-5">
+                <!-- Blog Posts -->
+                <div class="col-lg-8">
+                    <div class="row g-4" id="blogPosts">
+                        <!-- Post 1 -->
+                        <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                            <article class="blog-card">
+                                <div class="blog-img">
+                                    <img src="./img/shea butter.jpg" alt="Shea Butter">
+                                </div>
+                                <div class="blog-info">
+                                    <div class="blog-meta">
+                                        <span><i class="far fa-calendar"></i> May 15, 2025</span>
+                                        <span><i class="far fa-user"></i> Dr. Chioma</span>
+                                    </div>
+                                    <h5 class="blog-title">Why Shea Butter is a Skincare Superhero in Nigeria</h5>
+                                    <p class="blog-excerpt">Discover how this West African treasure hydrates, heals, and
+                                        protects your skin naturally...</p>
+                                    <a href="#" class="read-more">Read More</a>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- Post 2 -->
+                        <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+                            <article class="blog-card">
+                                <div class="blog-img">
+                                    <img src="./img/applying-facial-oil-stockcake.jpg" alt="Morning Routine">
+                                </div>
+                                <div class="blog-info">
+                                    <div class="blog-meta">
+                                        <span><i class="far fa-calendar"></i> May 10, 2025</span>
+                                        <span><i class="far fa-user"></i> Adaora Eze</span>
+                                    </div>
+                                    <h5 class="blog-title">5-Minute Morning Skincare Routine for Busy Nigerians</h5>
+                                    <p class="blog-excerpt">Glow on the go with this simple, effective routine using
+                                        local ingredients...</p>
+                                    <a href="#" class="read-more">Read More</a>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- Post 3 -->
+                        <div class="col-md-6" data-aos="fade-up" data-aos-delay="300">
+                            <article class="blog-card">
+                                <div class="blog-img">
+                                    <img src="./img/sunscreen-summer-vibes-stockcake.jpg" alt="Sun Protection">
+                                </div>
+                                <div class="blog-info">
+                                    <div class="blog-meta">
+                                        <span><i class="far fa-calendar"></i> May 5, 2025</span>
+                                        <span><i class="far fa-user"></i> Dr. Chioma</span>
+                                    </div>
+                                    <h5 class="blog-title">Sun Protection Myths Busted for Dark Skin Tones</h5>
+                                    <p class="blog-excerpt">Yes, melanin-rich skin needs SPF too. Here's why and how to
+                                        choose the right one...</p>
+                                    <a href="#" class="read-more">Read More</a>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- Post 4 -->
+                        <div class="col-md-6" data-aos="fade-up" data-aos-delay="400">
+                            <article class="blog-card">
+                                <div class="blog-img">
+                                    <img src="./img/acne-affected-skin-stockcake.jpg" alt="Acne">
+                                </div>
+                                <div class="blog-info">
+                                    <div class="blog-meta">
+                                        <span><i class="far fa-calendar"></i> April 28, 2025</span>
+                                        <span><i class="far fa-user"></i> Emeka Nwosu</span>
+                                    </div>
+                                    <h5 class="blog-title">Natural Remedies for Acne-Prone Skin in Humid Climates</h5>
+                                    <p class="blog-excerpt">Fight breakouts with neem, tea tree, and other powerful
+                                        local plants...</p>
+                                    <a href="#" class="read-more">Read More</a>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <nav class="mt-5" data-aos="fade-up" data-aos-delay="500">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#">Previous</a>
+                            </li>
+                            <li class="page-item active">
+                                <a class="page-link" href="#">1</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">2</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">3</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="col-lg-4">
+                    <!-- Categories -->
+                    <div class="sidebar-widget" data-aos="fade-left" data-aos-delay="100">
+                        <h5 class="widget-title">Categories</h5>
+                        <ul class="category-list">
+                            <li><a href="#">Skincare Tips <span>(12)</span></a></li>
+                            <li><a href="#">Natural Ingredients <span>(8)</span></a></li>
+                            <li><a href="#">Product Reviews <span>(6)</span></a></li>
+                            <li><a href="#">Beauty Hacks <span>(5)</span></a></li>
+                            <li><a href="#">Health & Wellness <span>(4)</span></a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Recent Posts -->
+                    <div class="sidebar-widget" data-aos="fade-left" data-aos-delay="200">
+                        <h5 class="widget-title">Recent Posts</h5>
+                        <div class="recent-post">
+                            <div class="recent-thumb">
+                                <img src="./img/shea butter.jpg" alt="Shea Butter">
+                            </div>
+                            <div class="recent-info">
+                                <h6>Why Shea Butter is a Skincare Superhero</h6>
+                                <small>May 15, 2025</small>
+                            </div>
+                        </div>
+                        <div class="recent-post">
+                            <div class="recent-thumb">
+                                <img src="./img/cleansing-facial-routine-stockcake.jpg" alt="Routine">
+                            </div>
+                            <div class="recent-info">
+                                <h6>5-Minute Morning Routine</h6>
+                                <small>May 10, 2025</small>
+                            </div>
+                        </div>
+                        <div class="recent-post">
+                            <div class="recent-thumb">
+                                <img src="./img/applying-facial-oil-stockcake.jpg" alt="Sun">
+                            </div>
+                            <div class="recent-info">
+                                <h6>Sun Protection Myths</h6>
+                                <small>May 5, 2025</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart & Wishlist Offcanvas -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Your Cart (<span id="cartItemCount">0</span>)</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body" id="cartItems">
+            <div class="text-center py-5 text-muted">
+                <i class="fa-solid fa-shopping-cart fa-3x mb-3"></i>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="wishlistOffcanvas">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Wishlist (<span id="wishlistItemCount">0</span>)</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body" id="wishlistItems">
+            <div class="text-center py-5 text-muted">
+                <i class="fa-regular fa-heart fa-3x mb-3"></i>
+                <p>No items saved yet</p>
+            </div>
+        </div>
+    </div>
+
+        <footer class="footer py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="text-white mb-3">Lumina Skincare</h5>
+                    <p>Natural beauty, scientifically proven. Experience the glow you deserve.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-twitter"></i></a>
+                        <a href="#"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="text-white mb-3">Shop</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">All Products</a></li>
+                        <li class="mb-2"><a href="#">Best Sellers</a></li>
+                        <li class="mb-2"><a href="#">New Arrivals</a></li>
+                        <li class="mb-2"><a href="#">Gift Sets</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="text-white mb-3">Company</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">About Us</a></li>
+                        <li class="mb-2"><a href="#">Our Story</a></li>
+                        <li class="mb-2"><a href="#">Ingredients</a></li>
+                        <li class="mb-2"><a href="#">Sustainability</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="text-white mb-3">Support</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">Contact</a></li>
+                        <li class="mb-2"><a href="#">FAQ</a></li>
+                        <li class="mb-2"><a href="#">Shipping</a></li>
+                        <li class="mb-2"><a href="#">Returns</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="text-white mb-3">Legal</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">Privacy Policy</a></li>
+                        <li class="mb-2"><a href="#">Terms of Service</a></li>
+                        <li class="mb-2"><a href="#">Accessibility</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2025 Lumina Skincare. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">Made with love for beautiful skin</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="./bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./aos-2/dist/aos.js"></script>
+
+    <script>
+        AOS.init({ duration: 800, easing: 'ease-out-cubic', once: true });
+
+        // Shared Cart & Wishlist
+        let cart = JSON.parse(localStorage.getItem('luminaCart')) || [];
+        let wishlist = JSON.parse(localStorage.getItem('luminaWishlist')) || [];
+
+        function updateCounts() {
+            const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+            document.querySelectorAll('#cartItemCount, .cart-count').forEach(el => el.textContent = totalItems);
+            document.querySelectorAll('#wishlistItemCount, .wishlist-count').forEach(el => el.textContent = wishlist.length);
+        }
+
+        updateCounts();
+
+        // Search Functionality
+        document.getElementById('searchInput').addEventListener('input', function () {
+            const query = this.value.toLowerCase();
+            const posts = document.querySelectorAll('.blog-card');
+            posts.forEach(post => {
+                const title = post.querySelector('.blog-title').textContent.toLowerCase();
+                const excerpt = post.querySelector('.blog-excerpt').textContent.toLowerCase();
+                if (title.includes(query) || excerpt.includes(query)) {
+                    post.closest('.col-md-6').style.display = 'block';
+                } else {
+                    post.closest('.col-md-6').style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
